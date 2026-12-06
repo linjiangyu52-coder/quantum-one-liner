@@ -1,0 +1,13 @@
+任务：替用户参加 make.fun 上的比赛「Quantum One-Liner Sprint」（slug: u-adzinsyariif-quantum-one-liner-sprint-fbe18676），并把真实结果回写到 github 空间。
+
+背景：用户在 github 空间里超过 5 分钟没有挑选，触发了自动挑选规则（自动挑选时优先人少的比赛）。用户已全权授权这个空间自动参赛：只要是能真正做完的免费小活就直接做、直接交，不用再问用户；官方 kit 可以解压运行。先看一遍 ~/workspace/custom-skills/makefun_competition_submission/SKILL.md 里的做法再动手。
+
+步骤：
+1. 先读比赛要求：GET https://make.fun/api/competitions/u-adzinsyariif-quantum-one-liner-sprint-fbe18676 （description 里有交付物与规则），需要时再看它的 kit 接口。先核对详情里的 entryFeeUsd（单人报名费）：大于 0 就立刻停。
+2. 先建仓库再写作品：用已连接的 custom.github 连接器在用户账号下新建一个公开仓库（仓库名可用比赛 slug 缩写，一个比赛一个仓库）。建库返回 403 就是 Token 权限问题，立刻停下。
+3. 在这个新任务里从零写作品文件（不要先读旧仓库/旧文件的同名文件再改写）：main.py 至少写两遍、两遍之间有真实改动并且跑通验证一次；本任务写出的代码要占提交代码行数的 30% 以上。一句话类就认真写一句。不要交占位或假作品。保留本任务的会话记录与用量数据，提交时要打包过程记录。
+4. 提交前把仓库收拾到检查口径：README 放好 make.fun 的三个徽章（照上一个被接受的仓库的写法），仓库 About 的 homepage 和 topics 按比赛检查要求设置，许可证用 OSI 批准的。
+5. 按 make.fun 的提交流程提交（和 2026-12-01 提交 Cutest Cat Picture Showdown 那次一样的方式：用用户的 make.fun 账号/API 凭据签名提交），拿到 submission id；读一遍回执和检查结果，只针对没过的那一项修好再重交。
+6. 无论成败，调用 github 空间的 recordSubmission 动作回写：participationId=62。
+
+纪律：只做这一个比赛；如果读完要求发现做不到，不要硬交。不要编造 submission id。
